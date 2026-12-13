@@ -1,11 +1,156 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My App</title>
-</head>
-<body>
-  <h1>My first app</h1>
-  <button onclick="alert('It works!')">Tap me</button>
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Roxana Studio</title><style>
+:root{color-scheme:light;--ink:#17121f;--bg:#fff;--soft:#faf6fb;--line:#e8e0ee;--purple:#5b2a86;--pink:#fbe4ef}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:460px;margin:auto;padding:32px 20px}
+h1{font:500 30px Georgia,serif;margin:0;color:var(--purple)}
+.sub{font-size:13px;color:#6f6678;margin:4px 0 24px}
+.pair,.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.up input{display:none}
+.preview{aspect-ratio:3/4;display:grid;place-items:center;text-align:center;background:var(--soft);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer}
+.preview b{display:block;font-size:30px;font-weight:300;color:var(--purple)}
+img{width:100%;height:100%;object-fit:contain}
+button,.main,select,input,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px;width:100%}
+button{cursor:pointer}
+button[aria-pressed=true]{background:var(--pink);border-color:var(--purple)}
+.main{display:block;text-align:center;text-decoration:none;background:var(--purple);color:#fff;border:0;margin:8px 0}
+button:disabled{opacity:.5}
+details{margin:14px 0;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer}
+.field{display:block;margin-top:12px;font-size:13px;text-transform:capitalize}
+#message{font-size:14px;color:var(--purple);text-align:center}
+:root{--bg:#c9b5ee;--soft:#f3ecfb;--line:#e6dbf2;--purple:#7a52b3;--pink:#eadcff}
+main{padding:18px 14px}
+.card{background:#fbf6f4;border-radius:32px;padding:26px 18px;box-shadow:0 10px 24px #6b4a9a40}
+h1,.sub{text-align:center}h1{font:700 30px ui-rounded,system-ui,sans-serif}
+button,select,input,textarea{background:#fff}
+.preview{aspect-ratio:1;border:2px dashed #c9b5ee}
+.modes button{border:2px solid transparent;border-radius:24px;padding:10px 6px;background:var(--soft);box-shadow:0 4px 0 #d8c8ee}
+.modes button[aria-pressed=true]{background:var(--pink);border-color:var(--purple)}
+.modes svg{width:100%;display:block}
+.modes b,.modes small{display:block}.modes small{font-size:12px;color:#6f6678}
+.main{background:#8a63c8;border-radius:999px;font-weight:700;box-shadow:0 4px 0 #6b4a9a}
+#forget,#newImage{border-radius:999px;color:var(--purple)}
+</style></head>
+<body><main id="top">
+<div class="card"><h1>Roxana Studio</h1><p class="sub">Create your style with Roxana</p>
+<div class="pair"><label class="up"><input id="faceFile" type="file" accept="image/png,image/jpeg,image/webp"><div class="preview" id="facePreview"><span><b>＋</b>Face photo</span></div></label><label class="up"><input id="garmentFile" type="file" accept="image/png,image/jpeg,image/webp"><div class="preview" id="garmentPreview"><span><b>＋</b>Garment photo</span></div></label></div>
+<div class="modes"><button type="button" data-mode="ai" aria-pressed="false"><svg viewBox="0 0 120 130" aria-hidden="true"><g fill="#3d2219"><circle cx="60" cy="30" r="17"/><circle cx="40" cy="36" r="17"/><circle cx="80" cy="36" r="17"/><circle cx="30" cy="54" r="17"/><circle cx="90" cy="54" r="17"/><circle cx="27" cy="72" r="17"/><circle cx="93" cy="72" r="17"/><circle cx="29" cy="90" r="17"/><circle cx="91" cy="90" r="17"/><circle cx="36" cy="103" r="17"/><circle cx="84" cy="103" r="17"/></g>
+<path d="M22 130q4-32 38-32t38 32z" fill="#a98bd9"/><path d="M51 84h18v18q-9 8-18 0z" fill="#f4c9bd"/>
+<path d="M36 55q0-25 24-25t24 25q0 27-24 39-24-12-24-39z" fill="#f9d5ca"/><g fill="#3d2219"><circle cx="43" cy="34" r="10"/><circle cx="55" cy="29" r="10"/><circle cx="68" cy="30" r="10"/><circle cx="79" cy="37" r="10"/><circle cx="34" cy="47" r="10"/><circle cx="87" cy="49" r="10"/></g>
+<path d="M42 55q7-7 14-2M64 53q7-5 14 2" stroke="#2a1610" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<g fill="#fff"><path d="M43 63q6-6 12 0-6 5-12 0zM65 63q6-6 12 0-6 5-12 0z"/></g><g fill="#6f6a2c"><circle cx="49" cy="63" r="3"/><circle cx="71" cy="63" r="3"/></g>
+<path d="M60 65v9l-3 2" stroke="#d99f91" stroke-width="1.5" fill="none"/><path d="M52 81q4-4 8-1 4-3 8 1-8 8-16 0z" fill="#c9566b"/>
+<g fill="#f08ca0" opacity=".45"><circle cx="44" cy="73" r="5"/><circle cx="76" cy="73" r="5"/></g><path d="M104 12l3 9 9 3-9 3-3 9-3-9-9-3 9-3zM14 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#f6c453"/></svg><b>AI styling</b><small>Roxana chooses</small></button><button type="button" data-mode="self" aria-pressed="false"><svg viewBox="0 0 120 130" aria-hidden="true"><g fill="#3d2219"><circle cx="60" cy="30" r="17"/><circle cx="40" cy="36" r="17"/><circle cx="80" cy="36" r="17"/><circle cx="30" cy="54" r="17"/><circle cx="90" cy="54" r="17"/><circle cx="27" cy="72" r="17"/><circle cx="93" cy="72" r="17"/><circle cx="29" cy="90" r="17"/><circle cx="91" cy="90" r="17"/><circle cx="36" cy="103" r="17"/><circle cx="84" cy="103" r="17"/></g>
+<path d="M22 130q4-32 38-32t38 32z" fill="#f29bbb"/><path d="M51 84h18v18q-9 8-18 0z" fill="#f4c9bd"/>
+<path d="M36 55q0-25 24-25t24 25q0 27-24 39-24-12-24-39z" fill="#f9d5ca"/><g fill="#3d2219"><circle cx="43" cy="34" r="10"/><circle cx="55" cy="29" r="10"/><circle cx="68" cy="30" r="10"/><circle cx="79" cy="37" r="10"/><circle cx="34" cy="47" r="10"/><circle cx="87" cy="49" r="10"/></g>
+<path d="M42 55q7-7 14-2M64 53q7-5 14 2" stroke="#2a1610" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<g fill="#fff"><path d="M43 63q6-6 12 0-6 5-12 0zM65 63q6-6 12 0-6 5-12 0z"/></g><g fill="#6f6a2c"><circle cx="49" cy="63" r="3"/><circle cx="71" cy="63" r="3"/></g>
+<path d="M60 65v9l-3 2" stroke="#d99f91" stroke-width="1.5" fill="none"/><path d="M52 81q4-4 8-1 4-3 8 1-8 8-16 0z" fill="#c9566b"/>
+<g fill="#f08ca0" opacity=".45"><circle cx="44" cy="73" r="5"/><circle cx="76" cy="73" r="5"/></g><path d="M102 20q0-7 6-6t-1 8v5l13 10H86l16-10" stroke="#7a52b3" stroke-width="2.5" fill="none" stroke-linejoin="round"/></svg><b>Self styling</b><small>You choose</small></button></div>
+<input type="hidden" id="mode">
+<div id="selfStyling" hidden><details open><summary>Round 1</summary><label class="field"><span>Shoes</span><select id="s1" data-style="shoes"><option value="">You choose</option><option>Stiletto heels</option><option>Strappy sandals</option><option>Embellished flats</option></select></label><label class="field"><span>Jewelry</span><select id="s2" data-style="jewelry"><option value="">You choose</option><option>Delicate silver</option><option>Classic gold</option><option>Statement earrings</option><option>None</option></select></label><label class="field"><span>Hairstyle</span><select id="s3" data-style="hairstyle"><option value="">You choose</option><option>Bouncy curls</option><option>Half-up curls</option><option>Low curly bun</option></select></label></details><details><summary>Round 2</summary><label class="field"><span>Makeup</span><select id="s4" data-style="makeup"><option value="">You choose</option><option>Natural rosy</option><option>Soft glam, no eyeliner</option><option>Bold lip, no eyeliner</option></select></label><label class="field"><span>Background</span><select id="s5" data-style="background"><option value="">You choose</option><option>Luxury interior</option><option>White studio</option><option>Garden terrace</option></select></label><label class="field"><span>Photoshoot style</span><select id="s6" data-style="photoshoot style"><option value="">You choose</option><option>Editorial</option><option>Catalogue</option><option>Campaign</option></select></label></details><details><summary>Round 3</summary><label class="field"><span>Pose</span><select id="s7" data-style="pose"><option value="">You choose</option><option>Standing, one hand on waist</option><option>Walking</option><option>Over the shoulder</option></select></label><label class="field"><span>Camera shot</span><select id="s8" data-style="camera shot"><option value="">You choose</option><option>Full body</option><option>Three-quarter</option><option>Portrait</option></select></label><label class="field"><span>Expression</span><select id="s9" data-style="expression"><option value="">You choose</option><option>Calm</option><option>Soft smile</option><option>Confident</option></select></label></details></div><button id="generateBtn" class="main">Generate</button>
+<p id="message" role="status" aria-live="polite"></p>
+<section id="resultSection" hidden><img id="resultImage" alt="Generated Roxana image"><p id="modelUsed"></p><a id="downloadLink" class="main" download="roxana.jpg">Save image</a><button id="newImage">New look</button></section>
+<details><summary>Settings</summary>
+<label class="field">Image shape<select id="ratio"><option value="9:16">9:16</option><option value="1:1">1:1</option><option value="4:5">4:5</option><option value="3:4">3:4</option><option value="2:3">2:3</option><option value="16:9">16:9</option><option value="custom">Custom</option></select></label>
+<div id="customFields" hidden><input id="customWidth" type="number" value="1056" aria-label="Width"><input id="customHeight" type="number" value="1888" aria-label="Height"></div>
+<label class="field">Image model<select id="model"><option value="9b">Best quality (9B)</option><option value="4b">More images (4B)</option></select></label>
+<label class="field">Notes<textarea id="notes" rows="2"></textarea></label>
+<label class="field">Worker URL<input id="workerUrl" type="url"></label>
+<label class="field">Access code<input id="accessCode" type="password" autocomplete="off"></label>
+<p class="sub">Photos go to your Cloudflare account only when you tap Generate. Your face photo is remembered in this browser.</p>
+<button type="button" id="forget">Delete saved face</button></details></div>
+</main><script>
+const $ = id => document.getElementById(id);
+const images = {};
+const say = t => { $('message').textContent = t; };
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} }
+};
+
+// The image model needs reference photos smaller than 512x512
+async function shrink(file) {
+  const bmp = await createImageBitmap(file);
+  const s = Math.min(1, 511 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas');
+  c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', 0.92);
+}
+function show(kind, url) {
+  images[kind] = url;
+  const img = new Image(); img.src = url; img.alt = kind + ' preview';
+  $(kind + 'Preview').replaceChildren(img);
+}
+for (const kind of ['face', 'garment']) {
+  $(kind + 'File').onchange = async e => {
+    const file = e.target.files[0]; if (!file) return;
+    try {
+      const url = await shrink(file); show(kind, url);
+      if (kind === 'face') store.set('face', url);
+      else { setMode(''); say('Now choose a styling mode.'); }
+    } catch { say('Could not read that photo. Try a JPG or PNG.'); }
+  };
+}
+if (store.get('face')) show('face', store.get('face'));
+$('workerUrl').value = store.get('worker') || '';
+$('forget').onclick = () => { store.del('face'); location.reload(); };
+function setMode(m) {
+  $('mode').value = m; $('selfStyling').hidden = m !== 'self';
+  document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m));
+}
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+$('ratio').onchange = () => { $('customFields').hidden = $('ratio').value !== 'custom'; };
+
+function size() {
+  const fix = n => Math.min(1920, Math.max(256, Math.round(n / 16) * 16));
+  if ($('ratio').value === 'custom') return [fix(+$('customWidth').value), fix(+$('customHeight').value)];
+  const [w, h] = $('ratio').value.split(':').map(Number);
+  const k = Math.sqrt(2000000 / (w * h));
+  return [fix(w * k), fix(h * k)];
+}
+function prompt() {
+  const self = $('mode').value === 'self';
+  const picks = self ? [...document.querySelectorAll('[data-style]')]
+    .map(s => `${s.dataset.style}: ${s.value || 'best match for the garment'}`).join('; ')
+    : 'choose shoes, jewelry, setting and pose to suit the garment; calm expression; full body';
+  return [
+    'One ultra-realistic luxury fashion photograph of the woman in image 0 wearing the garment from image 1.',
+    'Keep her face exactly: oval face, high cheekbones, hazel green-brown almond eyes, thick dark arched brows, straight nose, full lips.',
+    'Light-medium skin with cool pink undertone, rosy cheeks. Mid-back thick defined curls, solid dark chestnut, no highlights. Natural makeup, no eyeliner.',
+    '168 cm, narrow shoulders, defined waist, balanced hourglass-leaning figure.',
+    'Copy the garment exactly: colors, fabric, print, borders, neckline, sleeves, closures and length. Ignore any face or body in image 1.',
+    'Natural hands and feet. No logos, watermark or handbag.',
+    'Styling: ' + picks + '.', $('notes').value.trim()
+  ].join(' ');
+}
+$('generateBtn').onclick = async () => {
+  const url = $('workerUrl').value.trim().replace(/\/$/, '');
+  if (!images.face || !images.garment) return say('Add both photos first.');
+  if (!$('mode').value) return say('Choose AI Intelligence or Self Styling.');
+  if (!url.startsWith('https://') || !$('accessCode').value) return say('Enter your Worker URL and access code.');
+  store.set('worker', url);
+  $('generateBtn').disabled = true; say('Creating your image. This can take a minute.');
+  try {
+    const [width, height] = size();
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Access-Code': $('accessCode').value },
+      body: JSON.stringify({ face: images.face, garment: images.garment, prompt: prompt(), width, height, model: $('model').value })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.image) throw new Error(data.error || 'No image returned');
+    const src = 'data:image/jpeg;base64,' + data.image;
+    $('resultImage').src = src; $('downloadLink').href = src; $('downloadLink').download = 'roxana.jpg';
+    $('modelUsed').textContent = 'FLUX.2 klein ' + $('model').value.toUpperCase();
+    $('resultSection').hidden = false; say('Done.');
+    $('resultSection').scrollIntoView();
+  } catch (e) { say('Could not create the image: ' + e.message); }
+  finally { $('generateBtn').disabled = false; }
+};
+$('newImage').onclick = () => { $('resultSection').hidden = true; $('top').scrollIntoView(); };
+</script></body></html>
