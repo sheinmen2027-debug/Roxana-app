@@ -28,11 +28,10 @@
       <label class="tile">+ Dress photo<input id="dress" type="file" accept="image/*" class="hidden-input"><img id="dressImg" alt="Your dress" hidden></label>
     </div>
     <button id="generate" class="btn">Generate look</button>
-    <button id="send" class="row" disabled>Send to Gemini instead</button>
     <p id="status" role="status"></p>
     <img id="finalImg" class="result" alt="Roxana wearing your dress" hidden>
     <a id="download" class="btn" download="dressme-look.png" hidden>Download image</a>
-    <label class="row">Add finished image<input id="final" type="file" accept="image/*" class="hidden-input"></label>
+    <button id="again" class="row" hidden>+ New look</button>
   </section>
 
   <section id="settings" hidden>
@@ -70,7 +69,13 @@
   theme(saved);
   document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => theme(b.dataset.mode));
 
-  $('finalImg').addEventListener('load', () => { $('download').href = $('finalImg').src; $('download').hidden = false; });
+  function view(done) {
+    document.querySelectorAll('#studio .grid, #studio p:not(#status), #generate').forEach(el => el.hidden = done);
+    ['finalImg', 'download', 'again'].forEach(id => $(id).hidden = !done);
+    if (done) $('status').textContent = '';
+  }
+  $('finalImg').addEventListener('load', () => { $('download').href = $('finalImg').src; view(true); });
+  $('again').onclick = () => view(false);
   $('signout').onclick = () => {
     if (window.puter && puter.auth.isSignedIn()) { puter.auth.signOut(); $('signout').textContent = 'Signed out'; }
     else $('signout').textContent = 'You are not signed in';
