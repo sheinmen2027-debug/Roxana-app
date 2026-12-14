@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DressMe AI</title>
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="icon-192.png" alt="" width="44" height="44">
+    <div>
+      <h1>DressMe <span>AI</span></h1>
+      <p>Natural looks, instantly</p>
+    </div>
+  </header>
+
+  <main>
+    <h2>See your dress on Roxana</h2>
+
+    <label class="btn secondary">
+      Choose Roxana’s face photo
+      <input id="face" type="file" accept="image/*" class="hidden-input">
+    </label>
+    <img id="faceImg" class="arch" alt="Roxana’s face reference" hidden>
+    <label class="btn secondary">
+      Upload dress photo
+      <input id="dress" type="file" accept="image/*" class="hidden-input">
+    </label>
+    <img id="dressImg" class="arch" alt="Your uploaded dress" hidden>
+    <button id="generate" class="btn">Generate look</button>
+    <button id="send" class="btn" disabled>Send to Gemini</button>
+    <p id="status" role="status"></p>
+    <details>
+      <summary>Prompt</summary>
+      <textarea id="prompt" rows="8" readonly></textarea>
+      <button id="copy" class="btn">Copy prompt</button>
+    </details>
+    <label class="btn secondary">
+      Add finished image
+      <input id="final" type="file" accept="image/*" class="hidden-input">
+    </label>
+    <img id="finalImg" class="arch" alt="Roxana wearing your dress" hidden>
+  </main>
+
+  <script src="roxana-prompt.js"></script>
+  <script src="app.js"></script>
+  <script src="https://js.puter.com/v2/"></script>
+  <script src="generate.js"></script>
+</body>
+</html>
