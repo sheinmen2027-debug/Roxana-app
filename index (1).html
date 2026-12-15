@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DressMe AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--text:#111;--card:#FDE8F0;--pink:#F8A5C2}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111;--text:#fff;--card:#2a1c22}}
+body{margin:0 auto;max-width:420px;padding:24px;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;text-align:center}
+h1{font-family:Poppins,sans-serif;margin:0}h1 span{color:var(--pink)}
+input,button,.pick{box-sizing:border-box;display:block;width:100%;margin-top:16px;padding:16px;border-radius:14px;font:600 16px Inter,system-ui,sans-serif}
+input{border:2px solid var(--card);background:var(--bg);color:var(--text)}
+.pick{background:var(--card);border:2px dashed var(--pink)}
+button{border:0;background:var(--pink);color:#111}
+button:disabled{opacity:.5}
+img{max-width:100%;border-radius:14px;margin-top:16px}
+a{color:var(--text)}
+</style>
+</head>
+<body>
+<h1>DressMe <span>AI</span></h1>
+<p>Natural looks, instantly</p>
+<input id="token" type="password" placeholder="Hugging Face token">
+<label class="pick">Upload a dress photo
+  <input id="file" type="file" accept="image/*" hidden>
+</label>
+<img id="preview" alt="Your dress" hidden>
+<input id="desc" placeholder="Describe it: long red dress, full sleeves">
+<button id="go" disabled>Generate look</button>
+<p id="status" role="status"></p>
+<img id="result" alt="Roxana wearing your dress" hidden>
+<p><a id="save" target="_blank" hidden>Open full image to save</a></p>
+
+<script type="module">
+import { Client, handle_file } from "https://cdn.jsdelivr.net/npm/@gradio/client@1.15.3/dist/index.min.js";
+const $ = id => document.getElementById(id);
+let dress;
+
+$("file").onchange = e => {
+  dress = e.target.files[0];
+  if (!dress) return;
+  $("preview").src = URL.createObjectURL(dress);
+  $("preview").hidden = false;
+  $("go").disabled = false;
+};
+
+const load = async path => {
+  const res = await fetch(path);
+  if (!res.ok) throw new Error(path + " is missing from your repo.");
+  return handle_file(await res.blob());
+};
+
+$("go").onclick = async () => {
+  $("go").disabled = true;
+  $("status").textContent = "Dressing Roxana. This can take a few minutes.";
+  try {
+    const token = $("token").value.trim();
+    const app = await Client.connect("yisol/IDM-VTON", token ? { hf_token: token } : {});
+    const person = { background: await load("roxana-base.png"), layers: [await load("roxana-mask.png")], composite: null };
+    // person, dress, description, auto-mask off, auto-crop off, steps, seed
+    const out = await app.predict("/tryon", [person, handle_file(dress), $("desc").value || "a dress", false, false, 30, 42]);
+    const url = out.data[0].url;
+    $("result").src = $("save").href = url;
+    $("result").hidden = $("save").hidden = false;
+    $("status").textContent = "Check her face, hair and the dress.";
+  } catch (err) {
+    $("status").textContent = "It didn’t work: " + (err.message || "the free quota may be used up.");
+  }
+  $("go").disabled = false;
+};
+</script>
+</body>
+</html>
